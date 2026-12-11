@@ -34,6 +34,8 @@
 
 登録名は設定セクション名でもある：`ErisPulse.storage.<登録名>`。
 
+`epsdk create driver -n MyStorage --driver-category storage` で同等のスケルトンを直接生成することもできます（ドライバカテゴリは第 2 レベルの選択。このテンプレートのクローンは不要）。
+
 ## 構成
 
 ```

@@ -34,6 +34,8 @@ Create your repository from this template, then keep four names identical:
 
 The registration name is also the config section name: `ErisPulse.storage.<name>`.
 
+Alternatively, `epsdk create driver -n MyStorage --driver-category storage` generates the same skeleton directly (driver category is a second-level choice) — no need to clone this template.
+
 ## Structure
 
 ```

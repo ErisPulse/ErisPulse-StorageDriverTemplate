@@ -34,6 +34,8 @@
 
 注册名同时是配置节名：`ErisPulse.storage.<注册名>`。
 
+也可直接用 `epsdk create driver -n MyStorage --driver-category storage` 生成同类骨架（驱动类目为二级选择），无需克隆本模板。
+
 ## 结构
 
 ```
