@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ErisPulse-StorageDriverTemplate"
+version = "0.1.0"
+description = "ErisPulse 存储驱动模板 | ErisPulse storage driver template"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "ErisDev" }]
+
+# 驱动包依赖 ErisPulse（后端由框架加载，框架必在）；数据库驱动随包声明
+dependencies = [
+    "ErisPulse>=2.13.0.dev0,<3",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "tomli>=2; python_version < '3.11'"]
+
+[project.entry-points."erispulse.driver.storage"]
+# 注册名 = 方言名；配置 storage.backend 填此值启用
+template = "erispulse_storage_template"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/erispulse_storage_template"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "UP", "SIM", "RET", "PIE", "RUF", "PTH", "PERF", "FURB", "PL", "N"]
+# RUF001/002/003 把全角中文标点视为歧义字符，对中文项目纯误报
+ignore = ["RUF001", "RUF002", "RUF003", "PLR2004"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
